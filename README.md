@@ -1,6 +1,6 @@
 # BitchPlay iOS
 
-Projet SwiftUI pour iPhone et iPad sous iOS 26 ou version ultérieure. Les sources du moteur audio Kotlin et du pont Rust sont incluses. Les deux XCFrameworks sont à construire localement.
+Projet SwiftUI pour iPhone et iPad sous iOS 26 ou version ultérieure. Les sources du moteur audio Kotlin et du pont Rust sont incluses. Les deux XCFrameworks sont à construire localement. Basé sur le travail de Bitchord pour le backend : https://github.com/kushagrasinghx/BitChord
 
 ## Compilation pour iPhone et iPad
 

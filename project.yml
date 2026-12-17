@@ -1,0 +1,67 @@
+name: BitchPlay
+options:
+  bundleIdPrefix: com.music.bitchplay
+  deploymentTarget: { iOS: "26.0" }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    DEVELOPMENT_TEAM: ""
+targets:
+  BitchPlay:
+    type: application
+    platform: iOS
+    sources: [BitchPlay]
+    dependencies:
+      - framework: SabrBridge/BitchPlaySabr.xcframework
+      - framework: AudioCore/BitchPlayAudioCore.xcframework
+    info:
+      path: BitchPlay/Info.plist
+      properties:
+        CFBundleDisplayName: BitchPlay
+        CFBundleShortVersionString: "1.0.7"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.music
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        CADisableMinimumFrameDurationOnPhone: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        UIBackgroundModes: [audio, processing]
+        BGTaskSchedulerPermittedIdentifiers: ["com.music.bitchplay.ios.library-import.*", "com.music.bitchplay.ios.library-download"]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.music.bitchplay.ios
+        PRODUCT_NAME: BitchPlay
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]: YES
+        CODE_SIGN_IDENTITY[sdk=iphonesimulator*]: "-"
+        CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]: BitchPlay/Support/Simulator.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_OBJC_BRIDGING_HEADER: BitchPlay/Support/BitchPlay-Bridging-Header.h
+  BitchPlayTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BitchPlayTests
+        excludes: [Fixtures]
+      - path: BitchPlayTests/Fixtures
+        type: folder
+    dependencies:
+      - target: BitchPlay
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.music.bitchplay.ios.tests
+        CODE_SIGNING_ALLOWED: NO
+  BitchPlayUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [BitchPlayUITests]
+    dependencies:
+      - target: BitchPlay
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.music.bitchplay.ios.uitests
+        CODE_SIGNING_ALLOWED: NO
